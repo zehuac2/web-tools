@@ -101,6 +101,12 @@ export function Car({
   const halfW = bodyWidth / 2;
   const wheelX = halfW + WHEEL_W / 2;
   const arrowLen = wheelbase * 0.4;
+  // Compute the arrow head outside the memo. This avoids an
+  // oxc-transform-react bug (oxc-project/oxc#29360). The compiler reads
+  // these products before their bindings exist when they stay inside the
+  // memo.
+  const headLength = arrowLen * 0.4;
+  const headWidth = arrowLen * 0.25;
 
   const arrowArgs = useMemo<
     [THREE.Vector3, THREE.Vector3, number, string, number, number]
@@ -110,10 +116,10 @@ export function Car({
       new THREE.Vector3(0, 0, 0.06),
       arrowLen,
       colors.bodyOutline,
-      arrowLen * 0.4,
-      arrowLen * 0.25,
+      headLength,
+      headWidth,
     ],
-    [arrowLen, colors.bodyOutline],
+    [arrowLen, colors.bodyOutline, headLength, headWidth],
   );
 
   return (
