@@ -101,8 +101,10 @@ export function Car({
   const halfW = bodyWidth / 2;
   const wheelX = halfW + WHEEL_W / 2;
   const arrowLen = wheelbase * 0.4;
-  // Compute the arrow head outside the memo. The compiler reads these
-  // products before their bindings exist when they stay inside the memo.
+  // Compute the arrow head outside the memo. This avoids an
+  // oxc-transform-react bug (oxc-project/oxc#29360). The compiler reads
+  // these products before their bindings exist when they stay inside the
+  // memo.
   const headLength = arrowLen * 0.4;
   const headWidth = arrowLen * 0.25;
 
