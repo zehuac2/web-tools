@@ -45,8 +45,8 @@ describe('useResolvedTheme', () => {
 
 describe('useTheme', () => {
   it('reports a preference change that leaves the resolved theme alone', () => {
-    // `dark` to `system` resolves to light here, because there is no
-    // matchMedia. The preference still has to reach the component.
+    // `dark` to `system` resolves to light here. jsdom's color scheme is
+    // light. The preference still has to reach the component.
     localStorage.setItem(THEME_STORAGE_KEY, 'dark');
     render(<Preference />);
     expect(screen.getByRole('status')).toHaveTextContent('dark');

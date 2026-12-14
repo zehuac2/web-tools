@@ -19,7 +19,7 @@ import {
   type ThemePreference,
 } from './theme';
 
-/** Stub `matchMedia`, which jsdom does not implement. */
+/** Replace `matchMedia` for one test. jsdom's own query reports light. */
 function stubMatchMedia(matches: boolean): void {
   vi.stubGlobal(
     'matchMedia',
@@ -133,8 +133,7 @@ describe('systemTheme', () => {
   });
 
   it('reports light when matchMedia is absent', () => {
-    // This is jsdom's real state, so the guard is load-bearing.
-    expect(globalThis.matchMedia).toBeUndefined();
+    vi.stubGlobal('matchMedia', undefined);
     expect(systemTheme()).toBe('light');
   });
 });

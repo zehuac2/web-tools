@@ -7,7 +7,11 @@ import { TOOLS } from '@/meta';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<ToolLayout title="Web Tools" glyph="◆" description="A small collection of single-purpose web tools.">
+<ToolLayout
+  title="Web Tools"
+  glyph="◆"
+  description="A small collection of single-purpose web tools."
+>
   <div
     class={css({
       display: 'grid',
@@ -18,52 +22,54 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       },
     })}
   >
-    {
-      TOOLS.map((tool) => (
-        <a
-          href={`${base}/${tool.slug}`}
-          class={css({
-            display: 'block',
-            textDecoration: 'none',
-            color: 'fg.default',
-          })}
+    {TOOLS.map((tool) => (
+      <a
+        href={`${base}/${tool.slug}`}
+        class={css({
+          display: 'block',
+          textDecoration: 'none',
+          color: 'fg.default',
+        })}
+      >
+        <div
+          class={cx(
+            card(),
+            css({
+              height: '[100%]',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '3',
+              transition: '[transform 120ms ease, box-shadow 120ms ease]',
+              _hover: {
+                boxShadow: 'card',
+                transform: '[translateY(-2px)]',
+              },
+            }),
+          )}
         >
           <div
-            class={cx(
-              card(),
-              css({
-                height: '[100%]',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '3',
-                transition: '[transform 120ms ease, box-shadow 120ms ease]',
-                _hover: {
-                  boxShadow: 'card',
-                  transform: '[translateY(-2px)]',
-                },
-              }),
-            )}
+            class={css({
+              width: '9',
+              height: '9',
+              display: 'grid',
+              placeItems: 'center',
+              borderRadius: 'card',
+              bg: 'brand.solid',
+              color: 'fg.onBrand',
+              fontWeight: 'bold',
+            })}
+            aria-hidden="true"
           >
-            <div
-              class={css({
-                width: '9',
-                height: '9',
-                display: 'grid',
-                placeItems: 'center',
-                borderRadius: 'card',
-                bg: 'brand.solid',
-                color: 'fg.onBrand',
-                fontWeight: 'bold',
-              })}
-              aria-hidden="true"
-            >
-              {tool.glyph}
-            </div>
-            <div class={css({ fontSize: 'md', fontWeight: 'ui' })}>{tool.title}</div>
-            <div class={css({ fontSize: 'sm', color: 'fg.muted' })}>{tool.blurb}</div>
+            {tool.glyph}
           </div>
-        </a>
-      ))
-    }
+          <div class={css({ fontSize: 'md', fontWeight: 'ui' })}>
+            {tool.title}
+          </div>
+          <div class={css({ fontSize: 'sm', color: 'fg.muted' })}>
+            {tool.blurb}
+          </div>
+        </div>
+      </a>
+    ))}
   </div>
 </ToolLayout>

@@ -43,8 +43,8 @@ export function resolveTheme(
 /**
  * Read the operating system preference.
  *
- * `matchMedia` is optional here on purpose. jsdom does not implement it, so a
- * direct call throws in every component test.
+ * `matchMedia` is optional here on purpose. A missing implementation must
+ * resolve to light. A direct call would throw.
  */
 export function systemTheme(): ResolvedTheme {
   return globalThis.matchMedia?.(PREFERS_DARK_QUERY).matches ? 'dark' : 'light';
