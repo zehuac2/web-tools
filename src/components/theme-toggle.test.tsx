@@ -48,8 +48,8 @@ describe('ThemeToggle', () => {
   });
 
   it('tracks the preference, not the resolved theme', async () => {
-    // `system` must stay distinguishable from an explicit choice, even though
-    // both resolve to `light` with no matchMedia.
+    // `system` must stay distinguishable from an explicit choice. Both
+    // resolve to `light` because jsdom's color scheme is light.
     const user = userEvent.setup();
     render(<ThemeToggle />);
     const button = screen.getByRole('button', { name: 'Theme' });

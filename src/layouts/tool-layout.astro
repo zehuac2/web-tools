@@ -69,14 +69,12 @@ const mainClass = fullBleed
 
 <html lang="en">
   <head>
-    {
-      /*
+    {/*
       Runs before first paint and sets a concrete `data-theme` on `<html>`, so
       the page never flashes the wrong theme. It must stay inline and blocking,
       and it must stay first. `define:vars` injects the constants from
       `theme.ts`, so the keys cannot drift between the two.
-      */
-    }
+      */}
     <script
       is:inline
       define:vars={{
@@ -178,23 +176,21 @@ const mainClass = fullBleed
               gap: '4',
             })}
           >
-            {
-              TOOLS.map((tool) => (
-                <a
-                  href={`${base}/${tool.slug}`}
-                  aria-current={tool.slug === activeSlug ? 'page' : undefined}
-                  class={css({
-                    color: { base: 'fg.muted', _hover: 'fg.default' },
-                    fontWeight: tool.slug === activeSlug ? 'ui' : 'medium',
-                    textDecoration: 'none',
-                    fontSize: 'sm',
-                    _hover: { textDecoration: 'underline' },
-                  })}
-                >
-                  {tool.title}
-                </a>
-              ))
-            }
+            {TOOLS.map((tool) => (
+              <a
+                href={`${base}/${tool.slug}`}
+                aria-current={tool.slug === activeSlug ? 'page' : undefined}
+                class={css({
+                  color: { base: 'fg.muted', _hover: 'fg.default' },
+                  fontWeight: tool.slug === activeSlug ? 'ui' : 'medium',
+                  textDecoration: 'none',
+                  fontSize: 'sm',
+                  _hover: { textDecoration: 'underline' },
+                })}
+              >
+                {tool.title}
+              </a>
+            ))}
 
             <a
               class={css({

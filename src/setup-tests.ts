@@ -3,8 +3,8 @@ import '@testing-library/jest-dom/vitest';
 // Supply an in-memory `localStorage` for tests. Do not read the global first:
 // Node's getter can warn or throw without `--localstorage-file`.
 //
-// `matchMedia` is deliberately left absent. It is also missing in jsdom, and
-// the theme module guards for it. A global stub would hide a missing guard.
+// Do not stub `matchMedia` here. jsdom implements it and reports a light
+// color scheme. A test that needs another result stubs it itself.
 const store = new Map<string, string>();
 
 const memoryStorage: Storage = {
